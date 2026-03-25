@@ -1,0 +1,34 @@
+<div class="page">
+  <div class="header">
+    <h2>Nombres entiers</h2>
+    <button (click)="openCreateDialog()">Créer entiers</button>
+  </div>
+  
+  <div class="numbers-list">
+    <app-num-container 
+      *ngFor="let number of numbers; let i = index"
+      [number]="number"
+      [index]="i"
+      (numberChange)="updateNumber($event.index, $event.value)"
+      (openSelect)="openSelectDialog($event.currentNumber, $event.index)">
+    </app-num-container>
+  </div>
+  
+  <div class="total">
+    <strong>Total: {{ getTotal() }}</strong>
+  </div>
+</div>
+
+<app-dialog-create 
+  *ngIf="showCreateDialog"
+  (confirm)="addNumber()"
+  (cancel)="closeCreateDialog()">
+</app-dialog-create>
+
+<app-dialog-select 
+  *ngIf="showSelectDialog"
+  [currentNumber]="selectedNumber"
+  [index]="selectedIndex"
+  (select)="updateNumberFromSelect($event.index, $event.newNumber)"
+  (cancel)="closeSelectDialog()">
+</app-dialog-select>

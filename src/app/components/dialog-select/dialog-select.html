@@ -1,0 +1,15 @@
+<div class="dialog-overlay">
+  <div class="dialog">
+    <p>Sélectionnez un nouveau nombre pour remplacer {{ currentNumber }} :</p>
+    <div class="number-buttons">
+      <button 
+        *ngFor="let num of getNumberRange()" 
+        (click)="onSelect(num)">
+        {{ num }}
+      </button>
+    </div>
+    <div class="buttons">
+      <button (click)="onCancel()">Annuler</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+.page {
+  border: 3px solid green;
+  padding: 20px;
+  margin: 20px;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h2 {
+      margin: 0;
+    }
+
+    button {
+      padding: 20px 30px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #0056b3;
+      }
+    }
+  }
+
+  .numbers-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    min-height: 100px;
+  }
+
+  .total {
+    text-align: right;
+    font-size: 1.2em;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+  }
+}
